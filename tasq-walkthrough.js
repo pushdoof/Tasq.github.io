@@ -47,6 +47,7 @@ let phoneWidth;
 let height;
 let shown = [];
 const textSizes = [.8, .9, 1, 1.1, 1.2];
+const peekOvertravel = 24;
 let textSizeIndex = textSizes.indexOf(1);
 let peekLimit = 0;
 let peekOffset = 0;
@@ -103,9 +104,11 @@ function releasePeek() {
 }
 
 function movePeek(offset) {
-  const progress = clamp(offset / peekLimit);
-  setPeek(peekLimit * progress);
-  if (progress >= .3 && !peekHintTimer) {
+  const direction = Math.sign(peekLimit);
+  const edge = Math.abs(peekLimit);
+  const distance = Math.min(edge + peekOvertravel, Math.max(0, offset * direction));
+  setPeek(distance * direction);
+  if (distance >= edge * .3 && !peekHintTimer) {
     peekHintTimer = setTimeout(() => peekHint.classList.add('is-learned'), 1500);
   }
 }
@@ -322,7 +325,7 @@ phoneGesture.addEventListener('keydown', (event) => {
   event.preventDefault();
   stopSpring();
   const direction = event.key === 'ArrowLeft' ? -1 : 1;
-  movePeek(Math.abs(peekLimit) * direction);
+  movePeek((Math.abs(peekLimit) + peekOvertravel) * direction);
 });
 phoneGesture.addEventListener('keyup', (event) => {
   if (['ArrowLeft', 'ArrowRight'].includes(event.key)) releasePeek();
