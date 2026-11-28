@@ -56,7 +56,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
   padding: 1.15rem max(var(--gutter), calc((100% - var(--content)) / 2));
   border-bottom: 1px solid #292e2940;
 }
-.banner a {
+.site-brand {
   display: inline-block;
   font-size: clamp(2.9rem, 6vw, 4.5rem);
   font-weight: 700;
@@ -64,6 +64,27 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
   line-height: 1;
   text-decoration: none;
 }
+.site-header-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .65rem clamp(.75rem, 3vw, 1.8rem);
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+}
+.site-header-links a { text-underline-offset: .22em; }
+.site-header-links .site-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-height: 2.75rem;
+  padding: .35em .75em;
+  border: 1px solid #292e294d;
+  border-radius: 12px 10px 13px 10px;
+  background: var(--paper);
+  text-decoration: none;
+}
+.site-header-links .site-jump:hover { background: var(--sage); }
 
 .intro, .walkthrough-stage {
   background-image: radial-gradient(#292e2921 1.3px, transparent 1.3px);
@@ -433,7 +454,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
 .site-footer-inner { max-width: var(--content); margin: 0 auto; }
 .site-footer-main {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, .75fr) minmax(0, 1fr);
   gap: 1.75rem;
 }
 .site-footer-brand {
@@ -450,17 +471,20 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
   gap: .5rem;
 }
 .site-footer-group h2 { margin: 0; font-size: 1.2rem; }
-.site-footer-group a { text-underline-offset: .22em; overflow-wrap: anywhere; }
-.site-footer-copyright {
+.site-footer a { text-underline-offset: .22em; overflow-wrap: anywhere; }
+.site-footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .6rem 1.2rem;
   margin: 2rem 0 0;
   padding-top: 1rem;
   border-top: 1px solid #292e2930;
   color: #425043;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 650px) {
   .site-footer-main { grid-template-columns: 1fr 1.45fr; gap: 1.25rem; }
-  .site-footer-brand { grid-column: 1 / -1; }
 }
 
 @media (max-width: 720px) {

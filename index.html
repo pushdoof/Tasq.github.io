@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tasq — make space for your day.">
   <title>Tasq — Make space for your day</title>
-  <link rel="stylesheet" href="./tasq-walkthrough.css?v=2">
+  <link rel="stylesheet" href="./tasq-walkthrough.css?v=3">
   <script src="./tasq-walkthrough.js?v=3" defer></script>
 </head>
 <body id="top">
@@ -15,7 +15,11 @@
       poster="./assets/tasq-website-loop-poster.jpg"></video>
   </div>
   <header class="banner">
-    <a href="#top">Tasq</a>
+    <a class="site-brand" href="#top">Tasq</a>
+    <nav class="site-header-links" aria-label="Main navigation">
+      <a href="./overview/">Overview</a>
+      <a class="site-jump" href="#site-footer"><span aria-hidden="true">↓</span> Footer</a>
+    </nav>
   </header>
   <main>
     <section class="intro">
@@ -193,21 +197,31 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" id="site-footer" tabindex="-1">
     <div class="site-footer-inner">
       <div class="site-footer-main">
         <p class="site-footer-brand">Tasq</p>
-        <nav class="site-footer-group" aria-label="Footer">
+        <nav class="site-footer-group" aria-label="Explore Tasq">
           <h2>Explore</h2>
+          <a href="./overview/">Overview</a>
           <a href="#walkthrough">Explore Tasq</a>
-          <a href="#top">Back to top</a>
+          <a href="./about/">About the creator</a>
+          <a href="./developing-notes/">Developing notes</a>
+        </nav>
+        <nav class="site-footer-group" aria-label="Site policies">
+          <h2>Policies</h2>
+          <a href="./privacy/">Privacy</a>
+          <a href="./copyright/">Copyright</a>
         </nav>
         <section class="site-footer-group" id="contact" aria-labelledby="footer-contact-title">
           <h2 id="footer-contact-title">Contact</h2>
           <a href="mailto:tasq.life@gmail.com">tasq.life@gmail.com</a>
         </section>
       </div>
-      <p class="site-footer-copyright">© 2026 Tasq</p>
+      <div class="site-footer-meta">
+        <a href="./copyright/">© 2026 Tasq</a>
+        <a href="#top"><span aria-hidden="true">↑</span> Back to top</a>
+      </div>
     </div>
   </footer>
 </body>

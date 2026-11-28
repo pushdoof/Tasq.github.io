@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical guide to building an app like Tasq, from one routine to testing and release.">
+  <title>Developing notes | Tasq</title>
+  <link rel="stylesheet" href="../tasq-walkthrough.css?v=3">
+  <link rel="stylesheet" href="../tasq-pages.css">
+</head>
+<body id="top">
+  <header class="banner">
+    <a class="site-brand" href="../" aria-label="Tasq home">Tasq</a>
+    <nav class="site-header-links" aria-label="Main navigation">
+      <a href="../">Home</a>
+      <a href="../overview/">Overview</a>
+      <a class="site-jump" href="#site-footer"><span aria-hidden="true">↓</span> Footer</a>
+    </nav>
+  </header>
+  <main class="info-main">
+    <div class="info-shell">
+      <div class="info-hero">
+        <h1>Developing notes</h1>
+        <p>Build one routine you can create, save, and run. Once that feels good on a real phone, build outward from there.</p>
+      </div>
+      <ol class="notes-list info-copy" aria-label="Steps for building an app like Tasq">
+        <li class="info-panel"><h2>Sketch the daily loop</h2><p>Decide what someone should see when they open the app, how they get to a saved routine, and what a finished step looks like. Get an early version into someone’s hands and watch where they get stuck.</p></li>
+        <li class="info-panel"><h2>Set up the iPhone app</h2><p>For a native iPhone build, use a Mac with Xcode, Swift, and SwiftUI. Use Simulator to try screen sizes and a real phone to test reminders, permissions, battery use, and how the app feels.</p></li>
+        <li class="info-panel"><h2>Give each kind of data a home</h2><p>Model routines, steps, completions, and calendar events separately. Use stable IDs and decide how repeating events behave when time zones or daylight saving time change. Give diary entries and mood notes their own access rules.</p></li>
+        <li class="info-panel"><h2>Add accounts and sharing</h2><p>Introduce sign-in and a backend when people need sync or group rooms. Enforce membership on the server, test with unrelated accounts, and build in reporting, blocking, and account deletion. Plan who will handle reports.</p></li>
+        <li class="info-panel"><h2>Let Charty propose changes</h2><p>If you add AI timetable import, show exactly what will be sent and ask before sending it. Turn the result into a preview, check dates, time zones, and duplicates, and save only after someone confirms.</p></li>
+        <li class="info-panel"><h2>Test, then ship</h2><p>Try slow connections, denied permissions, long text, VoiceOver, Reduce Motion, and sync after coming back online. Keep releases in version control and use TestFlight to catch problems with real testers before a broader release.</p></li>
+      </ol>
+      <p class="info-copy info-related"><a href="https://developer.apple.com/documentation/xcode">Apple’s Xcode documentation</a> · <a href="https://developer.apple.com/swiftui/resources/">SwiftUI learning resources</a></p>
+    </div>
+  </main>
+  <footer class="site-footer" id="site-footer" tabindex="-1">
+    <div class="site-footer-inner">
+      <div class="site-footer-main">
+        <p class="site-footer-brand">Tasq</p>
+        <nav class="site-footer-group" aria-label="Explore Tasq">
+          <h2>Explore</h2>
+          <a href="../overview/">Overview</a>
+          <a href="../#walkthrough">Explore Tasq</a>
+          <a href="../about/">About the creator</a>
+          <a href="../developing-notes/" aria-current="page">Developing notes</a>
+        </nav>
+        <nav class="site-footer-group" aria-label="Site policies">
+          <h2>Policies</h2>
+          <a href="../privacy/">Privacy</a>
+          <a href="../copyright/">Copyright</a>
+        </nav>
+        <section class="site-footer-group" id="contact" aria-labelledby="footer-contact-title">
+          <h2 id="footer-contact-title">Contact</h2>
+          <a href="mailto:tasq.life@gmail.com">tasq.life@gmail.com</a>
+        </section>
+      </div>
+      <div class="site-footer-meta">
+        <a href="../copyright/">© 2026 Tasq</a>
+        <a href="#top"><span aria-hidden="true">↑</span> Back to top</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
