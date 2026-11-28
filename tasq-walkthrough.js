@@ -2,6 +2,12 @@ const story = document.querySelector('.walkthrough');
 const stage = story.querySelector('.walkthrough-stage');
 const inner = story.querySelector('.walkthrough-inner');
 const device = story.querySelector('.device');
+const phoneGesture = story.querySelector('.phone-gesture');
+const textSizeButtons = [...story.querySelectorAll('.walkthrough-text-size')];
+const textSizeValue = story.querySelector('.walkthrough-size-value');
+const scrollHint = story.querySelector('.walkthrough-scroll-hint');
+const peekHint = story.querySelector('.walkthrough-peek-hint');
+const peekArrow = peekHint.querySelector('.peek-arrow');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const backgroundVideo = document.querySelector('.site-background-video');
 const narrowLayout = matchMedia('(max-width: 720px)');
@@ -40,6 +46,86 @@ let width;
 let phoneWidth;
 let height;
 let shown = [];
+const textSizes = [.8, .9, 1, 1.1, 1.2];
+let textSizeIndex = textSizes.indexOf(1);
+let peekLimit = 0;
+let peekOffset = 0;
+let drag = null;
+let releaseTimer;
+let springFrame;
+let scrollHintTimer;
+let peekHintTimer;
+
+scenes.forEach((scene, index) => {
+  scene.copy.id = `walkthrough-copy-${index + 1}`;
+});
+for (const button of textSizeButtons) {
+  button.setAttribute('aria-controls', scenes.map(scene => scene.copy.id).join(' '));
+  button.addEventListener('click', () => {
+    textSizeIndex += Number(button.dataset.sizeStep);
+    const scale = textSizes[textSizeIndex];
+    inner.style.setProperty('--copy-scale', scale);
+    textSizeValue.textContent = `${Math.round(scale * 100)}%`;
+    for (const control of textSizeButtons) {
+      const next = textSizeIndex + Number(control.dataset.sizeStep);
+      control.disabled = next < 0 || next >= textSizes.length;
+    }
+  });
+}
+
+function setPeek(offset) {
+  peekOffset = offset;
+  inner.style.setProperty('--phone-peek', `${offset}px`);
+  const revealed = peekLimit ? clamp(Math.abs(offset / peekLimit)) : 0;
+  inner.style.setProperty('--peek-copy-opacity', String(1 - revealed));
+}
+
+function stopSpring() {
+  clearTimeout(releaseTimer);
+  cancelAnimationFrame(springFrame);
+}
+
+function releasePeek() {
+  stopSpring();
+  const offset = peekOffset;
+  if (!offset || motion.matches) {
+    setPeek(0);
+    return;
+  }
+  const start = performance.now();
+  function spring(now) {
+    const progress = clamp((now - start) / 560);
+    const rebound = (1 - progress) ** 3 * Math.cos(progress * Math.PI * 2.5);
+    setPeek(progress === 1 ? 0 : offset * rebound);
+    if (progress < 1) springFrame = requestAnimationFrame(spring);
+  }
+  springFrame = requestAnimationFrame(spring);
+}
+
+function movePeek(offset) {
+  const progress = clamp(offset / peekLimit);
+  setPeek(peekLimit * progress);
+  if (progress >= .3 && !peekHintTimer) {
+    peekHintTimer = setTimeout(() => peekHint.classList.add('is-learned'), 1500);
+  }
+}
+
+function updatePeekGeometry(phoneX) {
+  const rightOverflow = phoneX + phoneWidth - width;
+  peekLimit = phoneX < -.5 ? -phoneX : rightOverflow > .5 ? -rightOverflow : 0;
+  const cropped = peekLimit !== 0;
+  if (phoneGesture.hidden === cropped) {
+    phoneGesture.hidden = !cropped;
+    phoneGesture.tabIndex = cropped ? 0 : -1;
+    peekHint.hidden = !cropped;
+    if (!cropped) {
+      drag = null;
+      stopSpring();
+      setPeek(0);
+    }
+  }
+  if (cropped) peekArrow.textContent = peekLimit < 0 ? '←' : '→';
+}
 
 function placeCopy(scene, opacity, offset) {
   const mobile = narrowLayout.matches;
@@ -49,6 +135,7 @@ function placeCopy(scene, opacity, offset) {
   scene.copy.style.setProperty('--copy-x', `${x + offset}px`);
   scene.copy.style.setProperty('--copy-y', `${(1 - opacity) * 14}px`);
   scene.copy.style.opacity = opacity;
+  scene.copy.style.visibility = opacity === 0 ? 'hidden' : 'visible';
 }
 
 function loadRecording(scene) {
@@ -110,17 +197,20 @@ function render() {
   const time = clamp(-story.getBoundingClientRect().top / (height * length)) * length;
   const entry = time < entryLength;
   const entryProgress = time / entryLength;
+  if (entryProgress >= .75 && !scrollHintTimer) {
+    scrollHintTimer = setTimeout(() => scrollHint.classList.add('is-learned'), 700);
+  }
   const position = Math.max(0, (time - entryLength) / sceneLength);
   const index = Math.min(scenes.length - 1, Math.floor(position));
   const current = scenes[index];
   const next = scenes[Math.min(index + 1, scenes.length - 1)];
   const local = position - index;
   const crossing = next.side !== current.side;
-  const sideCrop = narrowLayout.matches
-    ? Math.max(phoneWidth * .08, phoneWidth - width * .48)
-    : phoneWidth * .09;
-  const left = -sideCrop;
-  const right = width - phoneWidth + sideCrop;
+  const phoneSlot = width * (narrowLayout.matches ? .48 : .45);
+  const freeSpace = phoneSlot - phoneWidth;
+  const inset = freeSpace >= 0 ? Math.min(28, Math.max(8, freeSpace / 2)) : freeSpace;
+  const left = inset;
+  const right = width - phoneWidth - inset;
   const edge = (scene) => scene.side === 'right' ? right : left;
   const hasAction = Boolean(current.element.dataset.motion || current.demo);
   const phoneTravel = ease((local - (hasAction ? .54 : .21)) / (hasAction ? .43 : .73));
@@ -128,6 +218,7 @@ function render() {
     ? between(left, right, ease(entryProgress / .63))
     : between(edge(current), edge(next), phoneTravel);
   inner.style.setProperty('--phone-x', `${phoneX}px`);
+  updatePeekGeometry(phoneX);
 
   const blendStart = hasAction ? .60 : crossing ? .28 : .39;
   const blend = ease((local - blendStart) / (hasAction ? .34 : .48));
@@ -136,7 +227,7 @@ function render() {
 
   for (const scene of shown) {
     if (scene === current || scene === next) continue;
-    scene.copy.style.opacity = 0;
+    placeCopy(scene, 0, 0);
     drawScreen(scene, 0);
   }
   drawScreen(current, 1, local);
@@ -146,7 +237,7 @@ function render() {
     placeCopy(current, reveal, (reveal - 1) * width * .12);
     if (next !== current) {
       drawScreen(next, 0);
-      next.copy.style.opacity = 0;
+      placeCopy(next, 0, 0);
     }
   } else {
     const hide = crossing ? ease((phoneTravel - .04) / .26) : ease(blend / .56);
@@ -174,19 +265,71 @@ function resize() {
 function configure() {
   story.classList.toggle('is-scrubbable', !motion.matches);
   if (!motion.matches) {
+    scrollHint.hidden = false;
     resize();
     return;
   }
   story.style.removeProperty('height');
+  drag = null;
+  stopSpring();
+  setPeek(0);
+  updatePeekGeometry(0);
+  phoneGesture.hidden = true;
+  peekHint.hidden = true;
   stage.style.removeProperty('background-color');
   for (const scene of scenes) {
     scene.copy.style.removeProperty('opacity');
+    scene.copy.style.removeProperty('visibility');
     scene.screen.style.removeProperty('opacity');
     scene.detail?.style.removeProperty('opacity');
     if (scene.demo) scene.demo.dataset.demoStep = '0';
     scene.cue.textContent = scene.cueBefore;
   }
 }
+
+phoneGesture.addEventListener('pointerdown', (event) => {
+  if (!peekLimit || !event.isPrimary || event.button !== 0) return;
+  stopSpring();
+  drag = { id: event.pointerId, startX: event.clientX, offset: peekOffset };
+  phoneGesture.setPointerCapture(event.pointerId);
+});
+phoneGesture.addEventListener('pointermove', (event) => {
+  if (peekLimit && drag?.id === event.pointerId) {
+    movePeek(drag.offset + event.clientX - drag.startX);
+  }
+});
+for (const eventName of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+  phoneGesture.addEventListener(eventName, (event) => {
+    if (drag?.id !== event.pointerId) return;
+    drag = null;
+    releasePeek();
+  });
+}
+
+stage.addEventListener('wheel', (event) => {
+  if (!peekLimit || drag || event.ctrlKey) return;
+  const delta = event.shiftKey && !event.deltaX ? event.deltaY : event.deltaX;
+  if (!delta || (!event.shiftKey && Math.abs(delta) <= Math.abs(event.deltaY))) return;
+  event.preventDefault();
+  stopSpring();
+  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? width : 1;
+  movePeek(peekOffset - delta * unit);
+  releaseTimer = setTimeout(releasePeek, 140);
+}, { passive: false });
+
+phoneGesture.addEventListener('keydown', (event) => {
+  if (!peekLimit || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  stopSpring();
+  const direction = event.key === 'ArrowLeft' ? -1 : 1;
+  movePeek(Math.abs(peekLimit) * direction);
+});
+phoneGesture.addEventListener('keyup', (event) => {
+  if (['ArrowLeft', 'ArrowRight'].includes(event.key)) releasePeek();
+});
+phoneGesture.addEventListener('blur', () => {
+  if (!drag) releasePeek();
+});
 
 function configureBackground() {
   if (motion.matches) {

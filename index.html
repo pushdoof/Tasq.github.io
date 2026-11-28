@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tasq — make space for your day.">
   <title>Tasq — Make space for your day</title>
-  <link rel="stylesheet" href="./tasq-walkthrough.css">
-  <script src="./tasq-walkthrough.js" defer></script>
+  <link rel="stylesheet" href="./tasq-walkthrough.css?v=2">
+  <script src="./tasq-walkthrough.js?v=2" defer></script>
 </head>
 <body id="top">
   <div class="site-background" aria-hidden="true">
@@ -38,7 +38,18 @@
     <section class="walkthrough" id="walkthrough" aria-label="Explore Tasq’s features">
       <div class="walkthrough-stage">
         <div class="walkthrough-inner">
+          <div class="walkthrough-controls" role="group" aria-label="Walkthrough text size">
+            <button class="walkthrough-text-size" type="button" data-size-step="-1" aria-label="Smaller text">A−</button>
+            <span class="walkthrough-size-value" aria-live="polite">100%</span>
+            <button class="walkthrough-text-size" type="button" data-size-step="1" aria-label="Larger text">A+</button>
+          </div>
+          <div class="walkthrough-hints" aria-hidden="true">
+            <span class="walkthrough-hint walkthrough-scroll-hint" hidden><b>↓</b> Scroll to explore <b>↓</b></span>
+            <span class="walkthrough-hint walkthrough-peek-hint" hidden><b class="peek-arrow">←</b> Swipe or drag to peek</span>
+          </div>
           <div class="device" aria-hidden="true"></div>
+          <div class="phone-gesture" role="group" aria-label="Phone preview"
+            aria-description="Hold the left or right arrow key to reveal the cropped side. Release to return." hidden></div>
           <article class="scene" data-side="right" data-color="#dfead3">
             <div class="scene-copy">
               <h2>Routines</h2>
