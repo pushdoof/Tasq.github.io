@@ -5,18 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A practical guide to building an app like Tasq, from one routine to testing and release.">
   <title>Developing notes | Tasq</title>
-  <link rel="stylesheet" href="../tasq-walkthrough.css?v=3">
+  <link rel="stylesheet" href="../tasq-walkthrough.css?v=4">
   <link rel="stylesheet" href="../tasq-pages.css">
+  <script src="../tasq-navigation.js" defer></script>
 </head>
-<body id="top">
+<body id="top" class="has-site-menu">
   <header class="banner">
     <a class="site-brand" href="../" aria-label="Tasq home">Tasq</a>
-    <nav class="site-header-links" aria-label="Main navigation">
-      <a href="../">Home</a>
-      <a href="../overview/">Overview</a>
+    <div class="site-header-actions">
       <a class="site-jump" href="#site-footer"><span aria-hidden="true">↓</span> Footer</a>
-    </nav>
+      <button class="site-menu-open" type="button" aria-haspopup="dialog" aria-controls="site-drawer" hidden>
+        <span class="site-menu-icon" aria-hidden="true"></span> Menu
+      </button>
+    </div>
   </header>
+  <div class="site-rail">
+    <nav class="site-menu" aria-label="Site pages">
+      <h2>Pages</h2>
+      <div class="site-menu-links">
+        <a href="../">Home</a>
+        <a href="../overview/">Overview</a>
+        <a href="../about/">About the creator</a>
+        <a href="../developing-notes/" aria-current="page">Developing notes</a>
+        <a href="#site-footer">Contact</a>
+        <a href="../privacy/">Website privacy</a>
+        <a href="../copyright/">Copyright</a>
+      </div>
+    </nav>
+  </div>
+  <dialog id="site-drawer" class="site-drawer" aria-label="Site menu">
+    <button class="site-menu-close" type="button" aria-label="Close menu" autofocus>×</button>
+  </dialog>
   <main class="info-main">
     <div class="info-shell">
       <div class="info-hero">
