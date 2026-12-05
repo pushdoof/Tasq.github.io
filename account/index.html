@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign in to your existing Tasq account.">
+  <title>Tasq account | Tasq</title>
+  <link rel="stylesheet" href="../tasq-walkthrough.css?v=4">
+  <link rel="stylesheet" href="../tasq-pages.css">
+  <script src="../tasq-navigation.js" defer></script>
+  <link rel="stylesheet" href="../tasq-account.css">
+  <script type="module" src="../tasq-copy.js"></script>
+  <script type="module" src="../tasq-account.js"></script>
+</head>
+<body id="top" class="has-site-menu" data-site-page="account">
+  <header class="banner">
+    <a class="site-brand" href="../" aria-label="Tasq home">Tasq</a>
+    <div class="site-header-actions">
+      <a class="site-jump" href="#site-footer"><span aria-hidden="true">↓</span> Footer</a>
+      <button class="site-menu-open" type="button" aria-haspopup="dialog" aria-controls="site-drawer" hidden>
+        <span class="site-menu-icon" aria-hidden="true"></span> Menu
+      </button>
+    </div>
+  </header>
+  <div class="site-rail">
+    <nav class="site-menu" aria-label="Site pages">
+      <h2>Pages</h2>
+      <div class="site-menu-links">
+        <a class="site-account-link" href="../account/" aria-current="page" data-account-link>Tasq account</a>
+        <a href="../">Home</a>
+        <a href="../overview/">Overview</a>
+        <a href="../about/">About the creator</a>
+        <a href="../developing-notes/">Developing notes</a>
+        <a href="#site-footer">Contact</a>
+        <a href="../privacy/">Website privacy</a>
+        <a href="../copyright/">Copyright</a>
+      </div>
+    </nav>
+  </div>
+  <dialog id="site-drawer" class="site-drawer" aria-label="Site menu">
+    <button class="site-menu-close" type="button" aria-label="Close menu" autofocus>×</button>
+  </dialog>
+  <main class="info-main">
+    <div class="info-shell account-shell">
+      <div class="info-hero">
+        <h1>Tasq account</h1>
+        <p>Sign in with the account you use in the Tasq app.</p>
+      </div>
+      <section class="info-panel info-copy account-panel" aria-labelledby="account-title">
+        <p class="account-status" id="account-status" role="status">Loading your account…</p>
+        <noscript><p>Enable JavaScript to sign in to Tasq.</p></noscript>
+        <div id="sign-in-panel" hidden>
+          <h2 id="account-title">Sign in</h2>
+          <form class="account-form" id="account-login" method="post">
+            <label for="account-email">Email address</label>
+            <input id="account-email" type="email" autocomplete="username" autocapitalize="none" required>
+            <label for="account-password">Password</label>
+            <input id="account-password" type="password" autocomplete="current-password" required>
+            <div class="account-actions">
+              <button class="ink-button" type="submit">Sign in</button>
+              <button class="account-text-button" id="account-reset" type="button">Forgot password?</button>
+            </div>
+          </form>
+          <div class="account-google" id="account-google" hidden></div>
+          <p class="account-footnote">Create a new account in the Tasq app.</p>
+        </div>
+        <div id="signed-in-panel" hidden>
+          <h2>Signed in</h2>
+          <p id="account-identity"></p>
+          <button class="ink-button" id="account-sign-out" type="button">Sign out</button>
+          <div id="account-editor-guide" class="account-guide" hidden>
+            <h3>Website editor</h3>
+            <p>Open a page from the menu and select <strong>Edit page text</strong>. Published edits appear for visitors.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer" id="site-footer" tabindex="-1">
+    <div class="site-footer-inner">
+      <div class="site-footer-main">
+        <p class="site-footer-brand">Tasq</p>
+        <nav class="site-footer-group" aria-label="Explore Tasq">
+          <h2>Explore</h2>
+          <a href="../overview/">Overview</a>
+          <a href="../#walkthrough">Explore Tasq</a>
+          <a href="../about/">About the creator</a>
+          <a href="../developing-notes/">Developing notes</a>
+        </nav>
+        <nav class="site-footer-group" aria-label="Site policies">
+          <h2>Policies</h2>
+          <a href="../privacy/">Privacy</a>
+          <a href="../copyright/">Copyright</a>
+        </nav>
+        <section class="site-footer-group" id="contact" aria-labelledby="footer-contact-title">
+          <h2 id="footer-contact-title">Contact</h2>
+          <a href="mailto:tasq.life@gmail.com">tasq.life@gmail.com</a>
+        </section>
+      </div>
+      <div class="site-footer-meta">
+        <a href="../copyright/">© 2026 Tasq</a>
+        <a href="#top"><span aria-hidden="true">↑</span> Back to top</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
