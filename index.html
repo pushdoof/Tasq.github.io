@@ -6,10 +6,12 @@
   <meta name="description" content="Tasq — make space for your day.">
   <title>Tasq — Make space for your day</title>
   <link rel="stylesheet" href="./tasq-walkthrough.css?v=4">
-  <script src="./tasq-walkthrough.js?v=3" defer></script>
+  <script src="./tasq-walkthrough.js?v=4" defer></script>
   <script src="./tasq-navigation.js" defer></script>
+  <link rel="stylesheet" href="./tasq-account.css">
+  <script type="module" src="./tasq-copy.js"></script>
 </head>
-<body id="top" class="has-site-menu">
+<body id="top" class="has-site-menu" data-site-page="home">
   <div class="site-background" aria-hidden="true">
     <video class="site-background-video" muted loop playsinline preload="none"
       data-src="./assets/tasq-website-loop.mp4"
@@ -28,6 +30,7 @@
     <nav class="site-menu" aria-label="Site pages">
       <h2>Pages</h2>
       <div class="site-menu-links">
+        <a class="site-account-link" href="./account/" data-account-link>Sign in</a>
         <a href="./" aria-current="page">Home</a>
         <a href="./overview/">Overview</a>
         <a href="./about/">About the creator</a>

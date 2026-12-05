@@ -13,6 +13,7 @@ const backgroundVideo = document.querySelector('.site-background-video');
 const narrowLayout = matchMedia('(max-width: 720px)');
 const scenes = [...story.querySelectorAll('.scene')].map((scene) => {
   const cue = scene.querySelector('.scene-cue');
+  cue.dataset.copyBase = cue.textContent;
   return {
     element: scene,
     copy: scene.querySelector('.scene-copy'),
@@ -349,6 +350,15 @@ motion.addEventListener('change', configureBackground);
 configureBackground();
 
 window.addEventListener('scroll', scheduleRender, { passive: true });
+document.addEventListener('tasq-copy-updated', () => {
+  for (const scene of scenes) {
+    const { copyBase, reply, applied, after } = scene.cue.dataset;
+    scene.cueBefore = copyBase;
+    if (scene.frameCues) scene.frameCues = [copyBase, reply, applied, after];
+    if (motion.matches) scene.cue.textContent = copyBase;
+  }
+  scheduleRender();
+});
 window.addEventListener('resize', () => {
   if (!motion.matches) resize();
 });
