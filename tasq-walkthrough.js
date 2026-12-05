@@ -42,6 +42,48 @@ const sceneLength = 1.15;
 const lastHold = 0.65;
 const length = entryLength + sceneLength * (scenes.length - 1) + lastHold;
 
+const tourNav = story.querySelector('.tour-nav');
+const featurePicker = tourNav.querySelector('select');
+const previousFeature = tourNav.querySelector('[data-tour-prev]');
+const nextFeature = tourNav.querySelector('[data-tour-next]');
+
+function syncFeatureNames() {
+  scenes.forEach((scene, index) => {
+    featurePicker.options[index].text = `${index + 1}/${scenes.length} · ${scene.copy.querySelector('h2').textContent}`;
+  });
+}
+scenes.forEach((_, index) => featurePicker.add(new Option('', String(index))));
+syncFeatureNames();
+
+function showFeatureIndex(index) {
+  if (featurePicker.selectedIndex !== index) featurePicker.selectedIndex = index;
+  previousFeature.disabled = index === 0;
+  nextFeature.disabled = index === scenes.length - 1;
+}
+
+function jumpToFeature(index) {
+  if (motion.matches) {
+    scenes[index].element.scrollIntoView({ behavior: 'instant' });
+  } else {
+    const start = story.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: start + height * (entryLength + sceneLength * index + .02), behavior: 'instant' });
+  }
+  showFeatureIndex(index);
+}
+featurePicker.addEventListener('change', () => jumpToFeature(featurePicker.selectedIndex));
+previousFeature.addEventListener('click', () => jumpToFeature(featurePicker.selectedIndex - 1));
+nextFeature.addEventListener('click', () => jumpToFeature(featurePicker.selectedIndex + 1));
+for (const link of document.querySelectorAll('a[href="#walkthrough"]')) {
+  link.addEventListener('click', event => {
+    if (event.button || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    jumpToFeature(0);
+    featurePicker.focus({ preventScroll: true });
+  });
+}
+showFeatureIndex(0);
+tourNav.hidden = false;
+
 let frame = 0;
 let width;
 let phoneWidth;
@@ -195,7 +237,11 @@ function drawScreen(scene, opacity, local = 0) {
 
 function render() {
   frame = 0;
-  if (motion.matches) return;
+  if (motion.matches) {
+    const firstBelow = scenes.findIndex(scene => scene.element.getBoundingClientRect().bottom > tourNav.offsetHeight + 1);
+    showFeatureIndex(firstBelow < 0 ? scenes.length - 1 : firstBelow);
+    return;
+  }
 
   // The scroll position is the clock. Stopping or reversing scroll does the same to the scene.
   const time = clamp(-story.getBoundingClientRect().top / (height * length)) * length;
@@ -226,6 +272,11 @@ function render() {
 
   const blendStart = hasAction ? .60 : crossing ? .28 : .39;
   const blend = ease((local - blendStart) / (hasAction ? .34 : .48));
+  const activeIndex = blend < .5 ? index : Math.min(index + 1, scenes.length - 1);
+  showFeatureIndex(activeIndex);
+  for (const [i, scene] of scenes.entries()) {
+    scene.element.toggleAttribute('inert', i !== activeIndex);
+  }
   const color = current.color.map((channel, i) => Math.round(between(channel, next.color[i], blend)));
   stage.style.backgroundColor = `rgb(${color.join(' ')} / .40)`;
 
@@ -255,7 +306,7 @@ function render() {
 }
 
 function scheduleRender() {
-  if (!frame && !motion.matches) frame = requestAnimationFrame(render);
+  if (!frame) frame = requestAnimationFrame(render);
 }
 
 function resize() {
@@ -281,7 +332,9 @@ function configure() {
   phoneGesture.hidden = true;
   peekHint.hidden = true;
   stage.style.removeProperty('background-color');
+  scheduleRender();
   for (const scene of scenes) {
+    scene.element.removeAttribute('inert');
     scene.copy.style.removeProperty('opacity');
     scene.copy.style.removeProperty('visibility');
     scene.screen.style.removeProperty('opacity');
@@ -351,6 +404,7 @@ configureBackground();
 
 window.addEventListener('scroll', scheduleRender, { passive: true });
 document.addEventListener('tasq-copy-updated', () => {
+  syncFeatureNames();
   for (const scene of scenes) {
     const { copyBase, reply, applied, after } = scene.cue.dataset;
     scene.cueBefore = copyBase;

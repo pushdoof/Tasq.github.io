@@ -667,3 +667,72 @@ html:has(.site-drawer[open]) { overflow: hidden; }
   .marquee-track span { display: block; }
   .marquee-track [aria-hidden] { display: none; }
 }
+
+.intro-actions, .tour-nav, .tour-steps {
+  display: flex;
+  align-items: center;
+}
+.intro-actions { flex-wrap: wrap; gap: .5rem 1.4rem; }
+.intro-actions .ink-button { gap: .65rem; }
+.overview-link, .tour-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: .22em;
+}
+.tour-nav[hidden] { display: none; }
+.tour-nav {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  gap: .35rem 1rem;
+  justify-content: center;
+  padding: .35rem .5rem;
+  border-block: 1px solid #292e2940;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1.1rem/1.2 var(--hand);
+}
+.tour-steps {
+  min-width: 0;
+  padding: 0 .12rem;
+  border: 1px solid #292e2966;
+  border-radius: .85rem;
+  background: var(--sage);
+}
+.tour-steps button, .tour-steps select {
+  min-height: 44px;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.tour-steps select { width: 12rem; min-width: 0; text-overflow: ellipsis; }
+.tour-steps button { min-width: 44px; font: 1.2rem system-ui; }
+.tour-steps button:disabled { opacity: .35; cursor: default; }
+.tour-steps :focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+.tour-nav a { flex: none; }
+.walkthrough:not(.is-scrubbable) .scene { scroll-margin-top: 4rem; }
+.is-scrubbable .walkthrough-stage { display: flex; flex-direction: column; }
+.is-scrubbable .tour-nav { order: 1; position: static; flex: none; }
+.is-scrubbable .walkthrough-inner {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  container-type: size;
+}
+.is-scrubbable .device, .is-scrubbable .scene-screen,
+.is-scrubbable .scene-motion, .is-scrubbable .phone-gesture:not([hidden]) {
+  width: min(var(--device-width), calc((100cqh - 2 * var(--device-margin)) * 600 / 1298));
+}
+@media (max-width: 440px) {
+  .tour-nav { gap: .5rem; font-size: 1rem; }
+  .tour-steps select { width: 10rem; }
+}
+@media (width < 74rem) {
+  .walkthrough:not(.is-scrubbable) .tour-nav { top: 4.25rem; }
+  .walkthrough:not(.is-scrubbable) .scene { scroll-margin-top: 8.25rem; }
+}
+
+html:has([data-site-page="home"]) { scroll-behavior: auto; }

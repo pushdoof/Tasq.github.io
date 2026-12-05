@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tasq — make space for your day.">
   <title>Tasq — Make space for your day</title>
-  <link rel="stylesheet" href="./tasq-walkthrough.css?v=4">
-  <script src="./tasq-walkthrough.js?v=4" defer></script>
+  <link rel="stylesheet" href="./tasq-walkthrough.css?v=5">
+  <script src="./tasq-walkthrough.js?v=5" defer></script>
   <script src="./tasq-navigation.js" defer></script>
   <link rel="stylesheet" href="./tasq-account.css">
   <script type="module" src="./tasq-copy.js"></script>
@@ -20,7 +20,7 @@
   <header class="banner">
     <a class="site-brand" href="#top" aria-label="Tasq home">Tasq</a>
     <div class="site-header-actions">
-      <a class="site-jump" href="#site-footer"><span aria-hidden="true">↓</span> Footer</a>
+      <a class="site-jump" href="./account/" data-account-link>Sign in</a>
       <button class="site-menu-open" type="button" aria-haspopup="dialog" aria-controls="site-drawer" hidden>
         <span class="site-menu-icon" aria-hidden="true"></span> Menu
       </button>
@@ -49,7 +49,10 @@
       <div class="intro-inner">
         <h1>Make space for<br>your day.</h1>
         <p>A little space for your routines, your plans, and your people.</p>
-        <a class="ink-button" href="#walkthrough">Explore Tasq</a>
+        <div class="intro-actions">
+          <a class="ink-button" href="#walkthrough">Start feature tour <span aria-hidden="true">↓</span></a>
+          <a class="overview-link" href="./overview/">Read the quick overview</a>
+        </div>
       </div>
     </section>
 
@@ -64,6 +67,14 @@
 
     <section class="walkthrough" id="walkthrough" aria-label="Explore Tasq’s features">
       <div class="walkthrough-stage">
+        <nav class="tour-nav" aria-label="Feature tour" hidden>
+          <div class="tour-steps">
+            <button type="button" data-tour-prev aria-label="Previous feature">←</button>
+            <select aria-label="Jump to feature"></select>
+            <button type="button" data-tour-next aria-label="Next feature">→</button>
+          </div>
+          <a href="#site-footer">Skip tour</a>
+        </nav>
         <div class="walkthrough-inner">
           <div class="walkthrough-controls" role="group" aria-label="Walkthrough text size">
             <button class="walkthrough-text-size" type="button" data-size-step="-1" aria-label="Smaller text">A−</button>
