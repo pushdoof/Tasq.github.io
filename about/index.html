@@ -8,8 +8,10 @@
   <link rel="stylesheet" href="../tasq-walkthrough.css?v=4">
   <link rel="stylesheet" href="../tasq-pages.css">
   <script src="../tasq-navigation.js" defer></script>
+  <link rel="stylesheet" href="../tasq-account.css">
+  <script type="module" src="../tasq-copy.js"></script>
 </head>
-<body id="top" class="has-site-menu">
+<body id="top" class="has-site-menu" data-site-page="about">
   <header class="banner">
     <a class="site-brand" href="../" aria-label="Tasq home">Tasq</a>
     <div class="site-header-actions">
@@ -23,6 +25,7 @@
     <nav class="site-menu" aria-label="Site pages">
       <h2>Pages</h2>
       <div class="site-menu-links">
+        <a class="site-account-link" href="../account/" data-account-link>Sign in</a>
         <a href="../">Home</a>
         <a href="../overview/">Overview</a>
         <a href="../about/" aria-current="page">About the creator</a>
