@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tasq — make space for your day.">
   <title>Tasq — Make space for your day</title>
-  <link rel="stylesheet" href="./tasq-walkthrough.css?v=5">
+  <link rel="stylesheet" href="./tasq-walkthrough.css?v=6">
   <script src="./tasq-walkthrough.js?v=5" defer></script>
   <script src="./tasq-navigation.js" defer></script>
   <link rel="stylesheet" href="./tasq-account.css">
@@ -50,6 +50,7 @@
         <h1>Make space for<br>your day.</h1>
         <p>A little space for your routines, your plans, and your people.</p>
         <div class="intro-actions">
+          <a class="ink-button" href="#waitlist">Join the waitlist <span aria-hidden="true">→</span></a>
           <a class="ink-button" href="#walkthrough">Start feature tour <span aria-hidden="true">↓</span></a>
           <a class="overview-link" href="./overview/">Read the quick overview</a>
         </div>
@@ -225,9 +226,22 @@
       </div>
     </section>
 
-    <section class="finish">
-      <h2>Leave some room<br>for life.</h2>
-      <a class="ink-button" href="#contact">Get in touch</a>
+    <section class="finish" id="waitlist" aria-labelledby="waitlist-title">
+      <h2 id="waitlist-title">Get early access<br>to Tasq.</h2>
+      <p>Join the waitlist and we’ll email you when Tasq is ready for early access.</p>
+      <form class="waitlist-form" action="https://formsubmit.co/tasq.life@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New Tasq early-access signup">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://tasq.life/?waitlist=success#waitlist">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="waitlist-honeypot">
+        <label for="waitlist-email">Email address</label>
+        <div class="waitlist-fields">
+          <input id="waitlist-email" type="email" name="email" autocomplete="email" required>
+          <button class="ink-button" type="submit">Join the waitlist <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="waitlist-note" id="waitlist-note">We’ll only email about early access. To leave the list, email <a href="mailto:tasq.life@gmail.com">tasq.life@gmail.com</a>. See our <a href="./privacy/">website privacy notice</a>.</p>
+      </form>
+      <p class="waitlist-status" id="waitlist-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
     </section>
   </main>
 
@@ -258,5 +272,12 @@
       </div>
     </div>
   </footer>
+  <script>
+    if (new URLSearchParams(window.location.search).get("waitlist") === "success") {
+      const status = document.querySelector("#waitlist-status");
+      status.textContent = "Thanks for joining! We’ll be in touch when early access opens.";
+      status.hidden = false;
+    }
+  </script>
 </body>
 </html>

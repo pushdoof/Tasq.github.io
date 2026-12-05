@@ -578,6 +578,36 @@ html:has(.site-drawer[open]) { overflow: hidden; }
   border-radius: 20px 24px 22px 18px;
 }
 .finish .ink-button { margin-top: 1.6rem; }
+.finish > p {
+  max-width: 34rem;
+  margin: 1.5rem 0;
+  font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+}
+.waitlist-form { max-width: 38rem; }
+.waitlist-form label { display: block; margin-bottom: .45rem; }
+.waitlist-fields { display: flex; align-items: stretch; gap: .65rem; }
+.waitlist-fields input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3rem;
+  padding: .65rem .85rem;
+  border: 1px solid #292e2980;
+  border-radius: 12px 10px 13px 10px;
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+}
+.waitlist-fields input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.waitlist-fields .ink-button {
+  gap: .65rem;
+  margin: 0;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.waitlist-note { margin: .75rem 0 0 !important; font-size: 1rem !important; }
+.waitlist-status { margin-top: 1rem !important; font-weight: 700; }
+.waitlist-honeypot { position: absolute; left: -10000px; }
 
 .site-footer {
   padding: clamp(2rem, 5vw, 3.75rem) var(--gutter) 1.25rem;
@@ -619,6 +649,10 @@ html:has(.site-drawer[open]) { overflow: hidden; }
 
 @media (max-width: 650px) {
   .site-footer-main { grid-template-columns: 1fr 1.45fr; gap: 1.25rem; }
+}
+@media (max-width: 520px) {
+  .waitlist-fields { align-items: stretch; flex-direction: column; }
+  .waitlist-fields .ink-button { justify-content: center; }
 }
 
 @media (max-width: 720px) {
