@@ -1,0 +1,24 @@
+/* Tasq's original transparent drawing. */
+img.tasq-check {
+  display: inline-block;
+  width: .96em;
+  height: auto;
+  margin-inline-end: .16em;
+  flex: none;
+  vertical-align: -.04em;
+  object-fit: contain;
+}
+.site-brand, .site-footer-brand { white-space: nowrap; }
+@media (prefers-color-scheme: dark) {
+  img.tasq-check {
+    filter: invert(1);
+    background: #fff3e1;
+    padding: .08em;
+    border-radius: 21%;
+    box-sizing: border-box;
+  }
+}
+@media (max-width: 31rem) {
+  .banner .site-brand span { display: none; }
+  .banner .site-brand .tasq-check { margin: 0; }
+}
